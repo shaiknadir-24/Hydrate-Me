@@ -1,0 +1,80 @@
+<UserControl
+    x:Class="HydrateMe.Desktop.Views.HydrationBodyControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!-- Water Fill Gradient -->
+        <LinearGradientBrush x:Key="WaterGradientBrush" StartPoint="0,1" EndPoint="0,0">
+            <GradientStop Color="#1E3A8A" Offset="0.0" />
+            <GradientStop Color="#1D4ED8" Offset="0.3" />
+            <GradientStop Color="#2563EB" Offset="0.65" />
+            <GradientStop Color="#0284C7" Offset="0.88" />
+            <GradientStop Color="#38BDF8" Offset="1.0" />
+        </LinearGradientBrush>
+
+        <!-- Subtle Glass / Frosted Silhouette Background Tint -->
+        <LinearGradientBrush x:Key="GlassSilhouetteTint" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#1260A5FA" Offset="0.0" />
+            <GradientStop Color="#061E40AF" Offset="1.0" />
+        </LinearGradientBrush>
+    </UserControl.Resources>
+
+    <Grid Width="260" Height="480" HorizontalAlignment="Center" VerticalAlignment="Center">
+        
+        <!-- Ambient Subtle Glow Aura -->
+        <Ellipse x:Name="GlowAura" Width="200" Height="340" Opacity="0.12" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#38BDF8" Offset="0.0" />
+                    <GradientStop Color="Transparent" Offset="1.0" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- Layer 1: Frosted Transparent Body Background -->
+        <Path x:Name="BodyBackgroundPath" 
+              Data="M 130,20 C 112,20 100,34 100,52 C 100,70 110,84 118,92 C 120,96 118,102 108,108 C 96,114 82,118 76,126 C 70,134 62,168 60,205 C 58,235 54,270 52,292 C 50,305 52,320 56,328 C 60,334 66,330 68,318 C 70,305 71,285 72,268 C 73,240 75,205 78,185 C 80,170 86,160 94,160 C 98,180 101,205 101,225 C 101,245 93,268 92,288 C 91,308 94,340 96,362 C 97,375 94,395 96,420 C 97,435 96,448 96,458 C 100,464 116,464 120,458 C 119,448 117,435 117,420 C 117,395 120,375 119,362 C 118,340 122,318 130,300 C 138,318 142,340 141,362 C 140,375 143,395 143,420 C 143,435 141,448 140,458 C 144,464 160,464 164,458 C 164,448 163,435 164,420 C 166,395 163,375 164,362 C 166,340 169,308 168,288 C 167,268 159,245 159,225 C 159,205 162,180 166,160 C 174,160 180,170 182,185 C 185,205 187,240 188,268 C 189,285 190,305 192,318 C 194,330 200,334 204,328 C 208,320 210,305 208,292 C 206,270 202,235 200,205 C 198,168 190,134 184,126 C 178,118 164,114 152,108 C 142,102 140,96 142,92 C 150,84 160,70 160,52 C 160,34 148,20 130,20 Z"
+              Fill="{StaticResource GlassSilhouetteTint}" />
+
+        <!-- Layer 2: Clipped Water Fill (strictly inside the silhouette, from feet upward) -->
+        <Path x:Name="WaterFillPath" 
+              Data="M 130,20 C 112,20 100,34 100,52 C 100,70 110,84 118,92 C 120,96 118,102 108,108 C 96,114 82,118 76,126 C 70,134 62,168 60,205 C 58,235 54,270 52,292 C 50,305 52,320 56,328 C 60,334 66,330 68,318 C 70,305 71,285 72,268 C 73,240 75,205 78,185 C 80,170 86,160 94,160 C 98,180 101,205 101,225 C 101,245 93,268 92,288 C 91,308 94,340 96,362 C 97,375 94,395 96,420 C 97,435 96,448 96,458 C 100,464 116,464 120,458 C 119,448 117,435 117,420 C 117,395 120,375 119,362 C 118,340 122,318 130,300 C 138,318 142,340 141,362 C 140,375 143,395 143,420 C 143,435 141,448 140,458 C 144,464 160,464 164,458 C 164,448 163,435 164,420 C 166,395 163,375 164,362 C 166,340 169,308 168,288 C 167,268 159,245 159,225 C 159,205 162,180 166,160 C 174,160 180,170 182,185 C 185,205 187,240 188,268 C 189,285 190,305 192,318 C 194,330 200,334 204,328 C 208,320 210,305 208,292 C 206,270 202,235 200,205 C 198,168 190,134 184,126 C 178,118 164,114 152,108 C 142,102 140,96 142,92 C 150,84 160,70 160,52 C 160,34 148,20 130,20 Z"
+              Fill="{StaticResource WaterGradientBrush}" 
+              Opacity="0.88">
+            <Path.Clip>
+                <RectangleGeometry x:Name="WaterClipRect" Rect="0,480,260,0" />
+            </Path.Clip>
+        </Path>
+
+        <!-- Layer 3: Animated Water Wave Surface -->
+        <Canvas x:Name="WaveCanvas" Width="260" Height="480" IsHitTestVisible="False">
+            <Path x:Name="WaveBackdrop" Fill="#0284C7" Opacity="0.6" />
+            <Path x:Name="WaveSurface" Fill="#38BDF8" Opacity="0.8" />
+            <Path x:Name="WaveHighlight" Stroke="#BAE6FD" StrokeThickness="1.5" Opacity="0.95" />
+        </Canvas>
+
+        <!-- Layer 4: Glass Body Outline & Subtle Specular Highlight -->
+        <!-- Main Blue Outline -->
+        <Path x:Name="BodyOutlinePath" 
+              Data="M 130,20 C 112,20 100,34 100,52 C 100,70 110,84 118,92 C 120,96 118,102 108,108 C 96,114 82,118 76,126 C 70,134 62,168 60,205 C 58,235 54,270 52,292 C 50,305 52,320 56,328 C 60,334 66,330 68,318 C 70,305 71,285 72,268 C 73,240 75,205 78,185 C 80,170 86,160 94,160 C 98,180 101,205 101,225 C 101,245 93,268 92,288 C 91,308 94,340 96,362 C 97,375 94,395 96,420 C 97,435 96,448 96,458 C 100,464 116,464 120,458 C 119,448 117,435 117,420 C 117,395 120,375 119,362 C 118,340 122,318 130,300 C 138,318 142,340 141,362 C 140,375 143,395 143,420 C 143,435 141,448 140,458 C 144,464 160,464 164,458 C 164,448 163,435 164,420 C 166,395 163,375 164,362 C 166,340 169,308 168,288 C 167,268 159,245 159,225 C 159,205 162,180 166,160 C 174,160 180,170 182,185 C 185,205 187,240 188,268 C 189,285 190,305 192,318 C 194,330 200,334 204,328 C 208,320 210,305 208,292 C 206,270 202,235 200,205 C 198,168 190,134 184,126 C 178,118 164,114 152,108 C 142,102 140,96 142,92 C 150,84 160,70 160,52 C 160,34 148,20 130,20 Z"
+              Stroke="#60A5FA" 
+              StrokeThickness="2" 
+              StrokeLineJoin="Round" 
+              Fill="Transparent" 
+              Opacity="0.85" />
+
+        <!-- Delicate Inner Glass Highlight -->
+        <Path x:Name="BodyHighlightPath" 
+              Data="M 130,20 C 112,20 100,34 100,52 C 100,70 110,84 118,92 C 120,96 118,102 108,108 C 96,114 82,118 76,126 C 70,134 62,168 60,205 C 58,235 54,270 52,292 C 50,305 52,320 56,328 C 60,334 66,330 68,318 C 70,305 71,285 72,268 C 73,240 75,205 78,185 C 80,170 86,160 94,160 C 98,180 101,205 101,225 C 101,245 93,268 92,288 C 91,308 94,340 96,362 C 97,375 94,395 96,420 C 97,435 96,448 96,458 C 100,464 116,464 120,458 C 119,448 117,435 117,420 C 117,395 120,375 119,362 C 118,340 122,318 130,300 C 138,318 142,340 141,362 C 140,375 143,395 143,420 C 143,435 141,448 140,458 C 144,464 160,464 164,458 C 164,448 163,435 164,420 C 166,395 163,375 164,362 C 166,340 169,308 168,288 C 167,268 159,245 159,225 C 159,205 162,180 166,160 C 174,160 180,170 182,185 C 185,205 187,240 188,268 C 189,285 190,305 192,318 C 194,330 200,334 204,328 C 208,320 210,305 208,292 C 206,270 202,235 200,205 C 198,168 190,134 184,126 C 178,118 164,114 152,108 C 142,102 140,96 142,92 C 150,84 160,70 160,52 C 160,34 148,20 130,20 Z"
+              Stroke="#93C5FD" 
+              StrokeThickness="0.8" 
+              StrokeLineJoin="Round" 
+              Fill="Transparent" 
+              Opacity="0.45" />
+
+    </Grid>
+</UserControl>

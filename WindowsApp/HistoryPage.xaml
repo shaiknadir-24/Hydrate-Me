@@ -1,0 +1,87 @@
+<Page
+    x:Class="HydrateMe.Desktop.HistoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Grid Padding="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,30" Orientation="Horizontal" Spacing="15">
+            <FontIcon Glyph="&#xE81C;" FontSize="44" Foreground="#1976D2" VerticalAlignment="Top" />
+            <StackPanel>
+                <TextBlock Text="Hydration History" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="Bold" FontSize="36"/>
+                <TextBlock Text="Track your real water intake throughout the day." Foreground="Gray" FontSize="16" Margin="0,5,0,0"/>
+            </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="30" HorizontalAlignment="Left" Width="800">
+
+                <!-- LIVE DAILY CARD (Only Today's stats are shown now) -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Today's Total" FontSize="18" Foreground="Gray"/>
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                            <TextBlock x:Name="LiveDailyText" Text="0" FontSize="42" FontWeight="Bold" Foreground="#1976D2"/>
+                            <TextBlock Text="Glasses" VerticalAlignment="Bottom" Foreground="Gray" Margin="0,0,0,8" FontSize="16"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- LIVE BAR CHART FOR TODAY -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="30" Margin="0,20,0,0">
+                    <StackPanel Spacing="20">
+                        <TextBlock Text="Today's Activity" FontWeight="SemiBold" FontSize="20"/>
+
+                        <Grid Height="200" ColumnSpacing="40" HorizontalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" VerticalAlignment="Bottom" Spacing="10">
+                                <Border Background="#E0E0E0" CornerRadius="4" Height="20" Width="30"/>
+                                <TextBlock Text="8 AM" HorizontalAlignment="Center" Foreground="Gray"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Spacing="10">
+                                <Border Background="#E0E0E0" CornerRadius="4" Height="60" Width="30"/>
+                                <TextBlock Text="10 AM" HorizontalAlignment="Center" Foreground="Gray"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" VerticalAlignment="Bottom" Spacing="10">
+                                <Border Background="#4CAF50" CornerRadius="4" Height="150" Width="30"/>
+                                <TextBlock Text="12 PM" HorizontalAlignment="Center" Foreground="Gray"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="3" VerticalAlignment="Bottom" Spacing="10">
+                                <Border Background="#E0E0E0" CornerRadius="4" Height="90" Width="30"/>
+                                <TextBlock Text="2 PM" HorizontalAlignment="Center" Foreground="Gray"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4" VerticalAlignment="Bottom" Spacing="10">
+                                <Border Background="#E0E0E0" CornerRadius="4" Height="40" Width="30"/>
+                                <TextBlock Text="4 PM" HorizontalAlignment="Center" Foreground="Gray"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="5" VerticalAlignment="Bottom" Spacing="10">
+                                <Border Background="#E0E0E0" CornerRadius="4" Height="70" Width="30"/>
+                                <TextBlock Text="6 PM" HorizontalAlignment="Center" Foreground="Gray"/>
+                            </StackPanel>
+
+                            <!-- THIS IS THE LIVE GROWING BAR -->
+                            <StackPanel Grid.Column="6" VerticalAlignment="Bottom" Spacing="10">
+                                <Border x:Name="LiveTodayBar" Background="#1976D2" CornerRadius="4" Height="20" Width="30"/>
+                                <TextBlock Text="8 PM" HorizontalAlignment="Center" FontWeight="Bold" Foreground="#1976D2"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

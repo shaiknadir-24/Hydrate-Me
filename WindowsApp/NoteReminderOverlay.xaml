@@ -1,0 +1,102 @@
+<Window
+    x:Class="HydrateMe.Desktop.NoteReminderOverlay"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Note Reminder">
+
+    <Grid Background="#EBF3FC" Padding="12">
+        <MediaPlayerElement x:Name="AudioPlayer" AutoPlay="True" Visibility="Collapsed" />
+        <Border Background="White" 
+                CornerRadius="16" 
+                Padding="24,20" 
+                BorderBrush="#D6E4F0"
+                BorderThickness="1"
+                HorizontalAlignment="Stretch" 
+                VerticalAlignment="Stretch">
+
+            <Grid RowDefinitions="Auto,*,Auto,Auto">
+
+                <!-- Header: Icon & Title -->
+                <StackPanel Grid.Row="0" HorizontalAlignment="Center" Spacing="8" Margin="0,0,0,14">
+                    <Border Background="#E3F2FD" CornerRadius="25" Width="50" Height="50" HorizontalAlignment="Center">
+                        <FontIcon Glyph="&#xE70B;" FontSize="22" Foreground="#1565C0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Note Reminder" 
+                               FontWeight="Bold" 
+                               FontSize="20" 
+                               Foreground="#0D47A1" 
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Note Content Card in ScrollViewer to never clip -->
+                <Border Grid.Row="1" 
+                        Background="#F0F7FF" 
+                        BorderBrush="#DBEAFE" 
+                        BorderThickness="1" 
+                        CornerRadius="12" 
+                        Padding="16,14" 
+                        MinHeight="70"
+                        Margin="0,0,0,12">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="NoteText" 
+                                   TextWrapping="Wrap" 
+                                   FontSize="15" 
+                                   LineHeight="22"
+                                   Foreground="#1E293B"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"/>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Schedule Info with Icon and clean text wrap -->
+                <StackPanel Grid.Row="2" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Center" 
+                            Spacing="6" 
+                            Margin="0,0,0,14">
+                    <FontIcon Glyph="&#xED28;" FontSize="13" Foreground="#64748B" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="ScheduleText" 
+                               Foreground="#64748B" 
+                               FontSize="12" 
+                               FontWeight="Medium"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Action Buttons: 2 equal columns with proper height and bold text -->
+                <Grid Grid.Row="3" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" 
+                            Content="OK" 
+                            Click="OK_Click" 
+                            Background="#1976D2" 
+                            Foreground="White" 
+                            HorizontalAlignment="Stretch"
+                            Height="44"
+                            CornerRadius="8" 
+                            FontWeight="SemiBold"
+                            FontSize="15"/>
+
+                    <Button Grid.Column="1" 
+                            Content="Edit Schedule" 
+                            Click="EditSchedule_Click" 
+                            Background="#E3F2FD" 
+                            Foreground="#1565C0" 
+                            BorderBrush="#90CAF9"
+                            BorderThickness="1"
+                            HorizontalAlignment="Stretch"
+                            Height="44"
+                            CornerRadius="8" 
+                            FontWeight="SemiBold"
+                            FontSize="15"/>
+                </Grid>
+
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

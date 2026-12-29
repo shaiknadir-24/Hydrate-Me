@@ -1,0 +1,9 @@
+{
+  "name": "com.hydrateme.desktop",
+  "description": "HydrateMe Desktop App Bridge",
+  "path": "C:\\Users\\shaiknadir\\OneDrive\\Desktop\\Water Reminder\\NativeHost\\bin\\Debug\\net8.0\\HydrateMe.NativeHost.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://hoaifnigpfkiakojbogemmapkbfkfbce/"
+  ]
+}

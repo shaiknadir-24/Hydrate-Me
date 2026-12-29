@@ -1,0 +1,92 @@
+<Page
+    x:Class="HydrateMe.Desktop.NormalSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Grid Padding="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,40" Orientation="Horizontal" Spacing="15">
+            <FontIcon Glyph="&#xE713;" FontSize="44" Foreground="#1976D2" VerticalAlignment="Top" />
+            <StackPanel>
+                <TextBlock Text="Settings &amp; About" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="Bold" FontSize="36"/>
+                <TextBlock Text="Customize appearance and learn about the app." Foreground="Gray" FontSize="16" Margin="0,5,0,0"/>
+            </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="40" MaxWidth="800" HorizontalAlignment="Left">
+
+                <!-- Theme Settings -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Appearance" FontWeight="SemiBold" FontSize="24"/>
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+                        <ToggleSwitch x:Name="ThemeToggle" Header="Enable Dark Mode" OffContent="Light" OnContent="Dark" Toggled="ThemeToggle_Toggled"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Windows Startup Settings -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Windows Startup" FontWeight="SemiBold" FontSize="24"/>
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+                        <ToggleSwitch x:Name="StartupToggle" Header="Start automatically when Windows boots" OffContent="Disabled" OnContent="Enabled" Toggled="StartupToggle_Toggled"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Data Management -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Data Management" FontWeight="SemiBold" FontSize="24"/>
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+                        <StackPanel Orientation="Horizontal" Spacing="20">
+                            <Button Content="Reset All Data" Click="ResetData_Click" Background="#FF4444" Foreground="White" CornerRadius="8" Padding="15,10" FontWeight="Bold"/>
+                            <TextBlock Text="Permanently erase all your hydration history and reset your Garden." VerticalAlignment="Center" Foreground="Gray" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- About The App -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="About HydrateMe" FontWeight="SemiBold" FontSize="24"/>
+
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="30">
+                        <StackPanel Spacing="15">
+                            <TextBlock Text="Welcome to HydrateMe! 💧" FontWeight="Bold" FontSize="20" Foreground="#1976D2"/>
+                            <TextBlock Text="We built this application to help you stay perfectly hydrated throughout your busy day. Here is what makes HydrateMe special:" TextWrapping="Wrap" FontSize="16" Foreground="Gray"/>
+
+                            <StackPanel Spacing="15" Margin="10,15,0,0">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE73E;" Foreground="#4CAF50" FontSize="18"/>
+                                    <TextBlock Text="Smart, non-intrusive reminders powered by beautiful animations." FontSize="16"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE9D9;" Foreground="#FF9800" FontSize="18"/>
+                                    <TextBlock Text="Live history tracking that saves your progress permanently." FontSize="16"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE70F;" Foreground="#E91E63" FontSize="18"/>
+                                    <TextBlock Text="Deep browser integration to pause when you need focus." FontSize="16"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE823;" Foreground="#9C27B0" FontSize="18"/>
+                                    <TextBlock Text="Smart Active Hours so you are never disturbed while sleeping." FontSize="16"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Developer Signature -->
+        <StackPanel Grid.Row="2" HorizontalAlignment="Center" Margin="0,40,0,0" Spacing="5">
+            <TextBlock Text="Designed &amp; Developed By" Foreground="Gray" FontSize="14" HorizontalAlignment="Center"/>
+            <TextBlock Text="Shaik Nadir" FontFamily="Segoe Script, Georgia" FontStyle="Italic" FontWeight="Bold" FontSize="42" Foreground="#1976D2" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Page>

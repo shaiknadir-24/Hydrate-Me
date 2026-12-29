@@ -1,0 +1,72 @@
+<Window
+    x:Class="HydrateMe.Desktop.OverlayWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="#0A0A0A">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="ErrorText" Foreground="#FF4444" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20" TextWrapping="WrapWholeWords" Canvas.ZIndex="999"/>
+
+        <!-- Video Player -->
+        <MediaPlayerElement x:Name="AnimationPlayer" AutoPlay="True" AreTransportControlsEnabled="False" Stretch="UniformToFill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.Row="0"/>
+
+        <MediaPlayerElement x:Name="AudioPlayer" AutoPlay="True" Visibility="Collapsed" />
+
+        <!-- Bottom Sheet for Buttons -->
+        <Border Grid.Row="1" Background="#151515" BorderBrush="#2A2A2A" BorderThickness="0,1,0,0" Padding="15,20,15,20">
+            <StackPanel Spacing="15">
+                <TextBlock Text="How much did you drink?" Foreground="White" FontWeight="SemiBold" FontSize="16" HorizontalAlignment="Center"/>
+
+                <!-- Radio Buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
+                    <RadioButton x:Name="DefaultRadio" Content="250ml (Default)" IsChecked="True" Foreground="White" Checked="Radio_Checked"/>
+                    <RadioButton x:Name="CustomRadio" Content="Custom" Foreground="White" Checked="Radio_Checked"/>
+                </StackPanel>
+
+                <!-- Custom Amount Box -->
+                <NumberBox x:Name="CustomAmountBox" Value="100" Minimum="1" Maximum="3000" SpinButtonPlacementMode="Inline" Visibility="Collapsed" HorizontalAlignment="Center" Width="150" />
+
+                <!-- The Two Action Buttons -->
+                <Grid Margin="0,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" Click="DrankWater_Click" Background="#2196F3" Foreground="White" CornerRadius="8" Padding="5,15" HorizontalAlignment="Stretch" Margin="0,0,5,0">
+                        <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x1F4A7;" FontSize="16"/>
+                            <TextBlock Text="Drank Water" FontSize="13" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Column="1" Click="Snooze_Click" Background="#FF9800" Foreground="White" CornerRadius="8" Padding="5,15" HorizontalAlignment="Stretch" Margin="5,0,0,0">
+                        <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x23F0;" FontSize="16"/>
+                            <TextBlock Text="Remind in 5" FontSize="13" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <!-- Dashboard Button (NEW) -->
+                <Button Click="Dashboard_Click" 
+                        Background="Transparent" 
+                        Foreground="#90CAF9" 
+                        HorizontalAlignment="Center" 
+                        FontSize="13" 
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Padding="15,8">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE80F;" FontSize="14" Foreground="#90CAF9"/>
+                        <TextBlock Text="Open Dashboard" FontSize="13"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

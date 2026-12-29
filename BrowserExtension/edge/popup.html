@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HydrateMe</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="header">
+      <img src="assets/logo.png" alt="Logo" class="logo" id="header-logo">
+      <h2>HydrateMe</h2>
+    </div>
+
+    <div class="card status-card">
+      <p class="status-label">Next reminder in:</p>
+      <h3 id="countdown">--:--</h3>
+      <div style="display: flex; gap: 10px;">
+        <button id="toggle-session-btn" class="toggle-btn">Pause Session</button>
+        <button id="test-overlay-btn" class="toggle-btn" style="background-color: #4CAF50;">Test Overlay</button>
+      </div>
+    </div>
+
+    <div class="card settings-card">
+      <p class="setting-label">Reminder Interval:</p>
+      <div class="interval-control">
+        <input type="number" id="interval-input" min="1" max="100" value="20" style="width: 60px; border: 1px solid #ccc; border-radius: 4px; padding: 4px;">
+        <select id="interval-unit" style="border: 1px solid #ccc; border-radius: 4px; padding: 4px;">
+          <option value="seconds">Seconds</option>
+          <option value="minutes" selected>Minutes</option>
+        </select>
+      </div>
+      
+      <div class="volume-control-container" style="margin-top: 15px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <p class="setting-label" style="margin: 0; font-weight: 600;">Reminder Volume:</p>
+          <span id="volume-percentage" style="font-size: 14px; font-weight: 700; color: #1976D2;">100%</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 14px;">🔈</span>
+          <input type="range" id="volume-slider" min="0" max="100" value="100" style="flex-grow: 1; accent-color: #1976D2; cursor: pointer;">
+          <span style="font-size: 14px; cursor: pointer; user-select: none;" id="volume-mute-btn" title="Toggle Mute">🔊</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 15px;">
+        <p class="setting-label">Animation Video:</p>
+        <select id="animation-select" style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 4px;">
+          <option value="Video Project 1.mp4">Spiderman (Default)</option>
+          <option value="custom1.mp4">Custom Animation 1</option>
+          <option value="custom2.mp4">Custom Animation 2</option>
+          <option value="custom3.mp4">Custom Animation 3</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card stat-card" style="background-color: #2b2b2b; color: white; display: flex; flex-direction: column; align-items: center; padding: 20px;">
+      <p style="margin: 0 0 20px 0; font-size: 16px; font-weight: 600;">Today's Hydration</p>
+      
+      <div class="progress-ring-container">
+        <div class="progress-ring" id="progress-ring">
+          <div class="progress-inner">
+            <h2 class="progress-text"><span id="water-count-value">0</span> / <span id="water-goal-display">8</span></h2>
+            <p class="progress-subtext">glasses</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 15px; display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 12px; color: #aaa;">Daily Goal:</span>
+        <input type="number" id="daily-goal-input" min="1" max="50" value="8" style="width: 50px; background: #444; color: white; border: none; border-radius: 4px; padding: 4px; text-align: center;">
+      </div>
+
+      <button id="add-water-btn" style="margin-top: 15px; width: 100%; background: #1976D2; color: white; border: none; padding: 10px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: background 0.2s;">
+        + Add Water Manually
+      </button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

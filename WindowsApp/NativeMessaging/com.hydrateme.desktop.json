@@ -1,0 +1,10 @@
+{
+  "name": "com.hydrateme.desktop",
+  "description": "Hydrate Me Native Host Bridge for Chrome and Edge",
+  "path": "HydrateMe.NativeHost\\bin\\Release\\net8.0\\HydrateMe.NativeHost.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://[YOUR_CHROME_EXTENSION_ID]/",
+    "chrome-extension://[YOUR_EDGE_EXTENSION_ID]/"
+  ]
+}

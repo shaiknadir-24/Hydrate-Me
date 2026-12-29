@@ -1,0 +1,58 @@
+<Page
+    x:Class="HydrateMe.Desktop.AnimationsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Grid Padding="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title & Subtitle -->
+        <TextBlock Grid.Row="0" Text="Choose Your Animation" FontSize="36" FontWeight="Bold" Margin="0,0,0,10"/>
+        <TextBlock Grid.Row="1" Text="Select the video that will remind you to drink water." FontSize="16" Foreground="#888888" Margin="0,0,0,40"/>
+
+        <!-- The 4 Animation Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="20">
+
+            <!-- Boy Animation Button -->
+            <Button Click="BoyButton_Click" Background="#2196F3" CornerRadius="8" Width="170" Height="140" Padding="0">
+                <StackPanel VerticalAlignment="Center" Spacing="10">
+                    <TextBlock Text="👦" FontSize="50" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Boy" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White"/>
+                </StackPanel>
+            </Button>
+
+            <!-- Female Animation Button -->
+            <Button Click="FemaleButton_Click" Background="#E91E63" CornerRadius="8" Width="170" Height="140" Padding="0">
+                <StackPanel VerticalAlignment="Center" Spacing="10">
+                    <TextBlock Text="👩" FontSize="50" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Female" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White"/>
+                </StackPanel>
+            </Button>
+
+            <!-- Male Animation Button -->
+            <Button Click="MaleButton_Click" Background="#4CAF50" CornerRadius="8" Width="170" Height="140" Padding="0">
+                <StackPanel VerticalAlignment="Center" Spacing="10">
+                    <TextBlock Text="👨" FontSize="50" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Male" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White"/>
+                </StackPanel>
+            </Button>
+
+            <!-- Boy Cycling Button -->
+            <Button Click="CyclingButton_Click" Background="#FF9800" CornerRadius="8" Width="170" Height="140" Padding="0">
+                <StackPanel VerticalAlignment="Center" Spacing="10">
+                    <TextBlock Text="🚴‍♂️" FontSize="50" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Cycling" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <!-- Currently Selected Text (Updates automatically!) -->
+        <TextBlock x:Name="SelectedText" Grid.Row="3" FontSize="16" Foreground="#4CAF50" Margin="0,40,0,0" Text="Currently Selected: ..."/>
+    </Grid>
+</Page>

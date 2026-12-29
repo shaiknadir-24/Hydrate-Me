@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "HydrateMe.Desktop (Unpackaged)": {
+      "commandName": "Project"
+    },
+    "HydrateMe.Desktop (Package)": {
+      "commandName": "MsixPackage"
+    }
+  }
+}
